@@ -1,0 +1,7 @@
+*.sla
+*.sla.tmp
+*.class
+*.jar
+.gradle/
+build/
+dist/
