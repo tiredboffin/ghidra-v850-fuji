@@ -34,7 +34,7 @@
         </pentry>
 
         <pentry minsize="1" maxsize="500" align="4">
-          <addr offset="0" space="stack"/>
+          <addr offset="16" space="stack"/>
         </pentry>
       </input>
       
@@ -44,7 +44,83 @@
         </pentry>
 
          <pentry minsize="5" maxsize="8">
-          <addr space="join" piece1="r10" piece2="r11"/>
+          <addr space="join" piece1="r11" piece2="r10"/>
+        </pentry>
+      </output>
+
+      <localrange>
+	  <range space="stack" first="0x0" last="0xf"/>
+	  <range space="stack" first="0x80000000" last="0xffffffff"/>
+      </localrange>      
+      
+      <unaffected>
+        <register name="r20"/>
+        <register name="r21"/>
+        <register name="r22"/>
+        <register name="r23"/>
+        <register name="r24"/>
+        <register name="r25"/>
+        <register name="r26"/>
+        <register name="r27"/>
+        <register name="r28"/>
+        <register name="r29"/>
+        <register name="ep"/>
+        <register name="lp"/>
+        <register name="sp"/>
+        <register name="gp"/>
+        <register name="tp"/>
+        <register name="ctbp"/>
+      </unaffected>
+    
+    </prototype>
+  </default_proto>
+  <prototype name="__trapcall" extrapop="0" stackshift="0">
+      <input>
+	<!-- syscall number -->
+	<pentry minsize="1" maxsize="4">
+    	    <register name="r14"/>
+	</pentry>
+        <pentry minsize="1" maxsize="4">
+          <register name="r6"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r7"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r8"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r9"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r10"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r11"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r12"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r13"/>
+        </pentry>
+
+      </input>
+      
+      <output>
+        <pentry minsize="1" maxsize="4">
+          <register name="r10"/>
+        </pentry>
+
+         <pentry minsize="5" maxsize="8">
+          <addr space="join" piece1="r11" piece2="r10"/>
         </pentry>
       </output>
       
@@ -68,6 +144,61 @@
       </unaffected>
     
     </prototype>
-  </default_proto>
+  <prototype name="__testcall" extrapop="0" stackshift="0">
+      <input>
+        <pentry minsize="1" maxsize="4">
+          <register name="r6"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r7"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r8"/>
+        </pentry>
+
+        <pentry minsize="1" maxsize="4">
+          <register name="r9"/>
+        </pentry>
+
+
+      </input>
+      
+      <output>
+        <pentry minsize="1" maxsize="4">
+          <register name="r10"/>
+        </pentry>
+
+         <pentry minsize="5" maxsize="8">
+          <addr space="join" piece1="r11" piece2="r10"/>
+        </pentry>
+      </output>
+
+      <localrange>
+	  <range space="stack" first="0x0" last="0xf"/>
+	  <range space="stack" first="0x80000000" last="0xffffffff"/>
+      </localrange>      
+
+      <unaffected>
+        <register name="r20"/>
+        <register name="r21"/>
+        <register name="r22"/>
+        <register name="r23"/>
+        <register name="r24"/>
+        <register name="r25"/>
+        <register name="r26"/>
+        <register name="r27"/>
+        <register name="r28"/>
+        <register name="r29"/>
+        <register name="ep"/>
+        <register name="lp"/>
+        <register name="sp"/>
+        <register name="gp"/>
+        <register name="tp"/>
+        <register name="ctbp"/>
+      </unaffected>
+    
+    </prototype>
 
 </compiler_spec>
