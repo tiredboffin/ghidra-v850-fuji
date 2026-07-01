@@ -59,6 +59,14 @@
 	goto adr9;
 }
 
+# Pseudo instruction:
+#   80 ff 04 00 == jarl +4, lp
+# Treat as "load PC into lp", not as a call.
+:ldpc R1115 is op0610=0x1e & R1115 & op1115=0x1f & op0005=0x00; op1631=0x0004
+{
+    R1115 = inst_next;
+}
+
 # JARL disp22, reg2 - rrrrr11110dddddd|ddddddddddddddd0
 :jarl adr22, R1115 is (op0610=0x1E & R1115) ... & adr22
 {
@@ -137,6 +145,13 @@
 	return [PC];
 }
 
+# DBRET - 0000011111100000|0000000101000110
+:dbret is op0515=0x3F; op1631=0x146 {
+    PC = DBPC;
+    PSW = DBPSW;
+    return [PC];
+}
+
 # DI - 0000011111100000|0000000101100000
 define pcodeop __disable_irq;
 :di is op0015=0x7E0; op1631=0x160
@@ -144,7 +159,7 @@ define pcodeop __disable_irq;
 	$(ID) = 1;
 	__disable_irq();
 }
-
+    
 # DISPOSE imm5, list12 - 0000011001iiiiiL|LLLLLLLLLLL00000
 :dispose prep0105, DispList is prep0615=0x19 & prep1620=0x0 & prep0105 & DispList
 {
