@@ -116,6 +116,217 @@
 #####		       Special			#####
 #####################################################
 
+# Fujifilm compiler CALLT frame helpers.
+#
+# Even entries are PREPARE helpers.
+# Odd entries are matching DISPOSE-and-return helpers.
+
+
+# CALLT 0x00:
+# prepare {r20-r29,lp},0x4
+:callt 0x00 is op0615=0x8 & op0005=0x00
+{
+    callt_prepare_r20();
+}
+
+# CALLT 0x01:
+# dispose 0x4,{r20-r29,lp},[lp]
+:callt 0x01 is op0615=0x8 & op0005=0x01
+{
+    callt_dispose_r20();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x02:
+# prepare {r21-r29,lp},0x4
+:callt 0x02 is op0615=0x8 & op0005=0x02
+{
+    callt_prepare_r21();
+}
+
+# CALLT 0x03:
+# dispose 0x4,{r21-r29,lp},[lp]
+:callt 0x03 is op0615=0x8 & op0005=0x03
+{
+    callt_dispose_r21();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x04:
+# prepare {r22-r29,lp},0x4
+:callt 0x04 is op0615=0x8 & op0005=0x04
+{
+    callt_prepare_r22();
+}
+
+# CALLT 0x05:
+# dispose 0x4,{r22-r29,lp},[lp]
+:callt 0x05 is op0615=0x8 & op0005=0x05
+{
+    callt_dispose_r22();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x06:
+# prepare {r23-r29,lp},0x4
+:callt 0x06 is op0615=0x8 & op0005=0x06
+{
+    callt_prepare_r23();
+}
+
+# CALLT 0x07:
+# dispose 0x4,{r23-r29,lp},[lp]
+:callt 0x07 is op0615=0x8 & op0005=0x07
+{
+    callt_dispose_r23();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x08:
+# prepare {r24-r29,lp},0x4
+:callt 0x08 is op0615=0x8 & op0005=0x08
+{
+    callt_prepare_r24();
+}
+
+# CALLT 0x09:
+# dispose 0x4,{r24-r29,lp},[lp]
+:callt 0x09 is op0615=0x8 & op0005=0x09
+{
+    callt_dispose_r24();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x0a:
+# prepare {r25-r29,lp},0x4
+:callt 0x0a is op0615=0x8 & op0005=0x0a
+{
+    callt_prepare_r25();
+}
+
+# CALLT 0x0b:
+# dispose 0x4,{r25-r29,lp},[lp]
+:callt 0x0b is op0615=0x8 & op0005=0x0b
+{
+    callt_dispose_r25();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x0c:
+# prepare {r26-r29,lp},0x4
+:callt 0x0c is op0615=0x8 & op0005=0x0c
+{
+    callt_prepare_r26();
+}
+
+# CALLT 0x0d:
+# dispose 0x4,{r26-r29,lp},[lp]
+:callt 0x0d is op0615=0x8 & op0005=0x0d
+{
+    callt_dispose_r26();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x0e:
+# prepare {r27-r29,lp},0x4
+:callt 0x0e is op0615=0x8 & op0005=0x0e
+{
+    callt_prepare_r27();
+}
+
+# CALLT 0x0f:
+# dispose 0x4,{r27-r29,lp},[lp]
+:callt 0x0f is op0615=0x8 & op0005=0x0f
+{
+    callt_dispose_r27();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x10:
+# prepare {r28,r29,lp},0x4
+:callt 0x10 is op0615=0x8 & op0005=0x10
+{
+    callt_prepare_r28();
+}
+
+# CALLT 0x11:
+# dispose 0x4,{r28,r29,lp},[lp]
+:callt 0x11 is op0615=0x8 & op0005=0x11
+{
+    callt_dispose_r28();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x12:
+# prepare {r29,lp},0x4
+:callt 0x12 is op0615=0x8 & op0005=0x12
+{
+    callt_prepare_r29();
+}
+
+# CALLT 0x13:
+# dispose 0x4,{r29,lp},[lp]
+:callt 0x13 is op0615=0x8 & op0005=0x13
+{
+    callt_dispose_r29();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x14:
+# prepare {lp},0x4
+:callt 0x14 is op0615=0x8 & op0005=0x14
+{
+    callt_prepare_lp();
+}
+
+# CALLT 0x15:
+# dispose 0x4,{lp},[lp]
+:callt 0x15 is op0615=0x8 & op0005=0x15
+{
+    callt_dispose_lp();
+    PC = lp;
+    return [PC];
+}
+
+
+# CALLT 0x16:
+# Store the four register arguments in their stack home area.
+:callt 0x16 is op0615=0x8 & op0005=0x16
+{
+    r1 = ep;
+
+    local adr:4 = sp;
+    *:4 adr = r6;
+
+    adr = sp + 4;
+    *:4 adr = r7;
+
+    adr = sp + 8;
+    *:4 adr = r8;
+
+    adr = sp + 12;
+    *:4 adr = r9;
+}
 
 # CALLT imm6 - 0000001000iiiiii
 :callt op0005 is op0615=0x8 & op0005 

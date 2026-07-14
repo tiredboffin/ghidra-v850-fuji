@@ -175,7 +175,145 @@ macro pop(reg)
 	sp = sp + 4;
 }
 
+##### Fujifilm WIND 2.5 compiler CALLT frame helpers #####
 
+# Every helper allocates four words (0x10 bytes) after saving registers.
+
+macro callt_prepare_lp()
+{
+    push(lp);
+    sp = sp - 0x10;
+}
+
+macro callt_prepare_r29()
+{
+    push(r29);
+    callt_prepare_lp();
+}
+
+macro callt_prepare_r28()
+{
+    push(r28);
+    callt_prepare_r29();
+}
+
+macro callt_prepare_r27()
+{
+    push(r27);
+    callt_prepare_r28();
+}
+
+macro callt_prepare_r26()
+{
+    push(r26);
+    callt_prepare_r27();
+}
+
+macro callt_prepare_r25()
+{
+    push(r25);
+    callt_prepare_r26();
+}
+
+macro callt_prepare_r24()
+{
+    push(r24);
+    callt_prepare_r25();
+}
+
+macro callt_prepare_r23()
+{
+    push(r23);
+    callt_prepare_r24();
+}
+
+macro callt_prepare_r22()
+{
+    push(r22);
+    callt_prepare_r23();
+}
+
+macro callt_prepare_r21()
+{
+    push(r21);
+    callt_prepare_r22();
+}
+
+macro callt_prepare_r20()
+{
+    push(r20);
+    callt_prepare_r21();
+}
+
+
+# DISPOSE reverses PREPARE:
+# first release the four-word local area, then restore lp and registers.
+
+macro callt_dispose_lp()
+{
+    sp = sp + 0x10;
+    pop(lp);
+}
+
+macro callt_dispose_r29()
+{
+    callt_dispose_lp();
+    pop(r29);
+}
+
+macro callt_dispose_r28()
+{
+    callt_dispose_r29();
+    pop(r28);
+}
+
+macro callt_dispose_r27()
+{
+    callt_dispose_r28();
+    pop(r27);
+}
+
+macro callt_dispose_r26()
+{
+    callt_dispose_r27();
+    pop(r26);
+}
+
+macro callt_dispose_r25()
+{
+    callt_dispose_r26();
+    pop(r25);
+}
+
+macro callt_dispose_r24()
+{
+    callt_dispose_r25();
+    pop(r24);
+}
+
+macro callt_dispose_r23()
+{
+    callt_dispose_r24();
+    pop(r23);
+}
+
+macro callt_dispose_r22()
+{
+    callt_dispose_r23();
+    pop(r22);
+}
+
+macro callt_dispose_r21()
+{
+    callt_dispose_r22();
+    pop(r21);
+}
+
+macro callt_dispose_r20()
+{
+    callt_dispose_r21();
+    pop(r20);
+}
 
 ##### Search Macros #####
 
